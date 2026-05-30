@@ -58,7 +58,7 @@
     "format:check": "oxfmt --check .",
     "lint": "oxlint . --deny-warnings",
     "lint:fix": "oxlint . --fix",
-    "prepare": "simple-git-hooks",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config --local core.hooksPath .githooks || true",
     "test": "\"${npm_execpath:-bun}\" test ./src ./packages ./scripts ./test/cli ./test/session",
     "test:integration": "\"${npm_execpath:-bun}\" test ./test/pty",
     "test:tty-smoke": "HUNK_RUN_TTY_SMOKE=1 \"${npm_execpath:-bun}\" test ./test/smoke",
@@ -98,7 +98,6 @@
     "oxfmt": "^0.41.0",
     "oxlint": "^1.56.0",
     "react": "^19.2.4",
-    "simple-git-hooks": "^2.13.1",
     "tuistory": "^0.0.16",
     "typescript": "^5.9.3"
   },
@@ -106,9 +105,6 @@
     "@opentui/core": "^0.1.88",
     "@opentui/react": "^0.1.88",
     "react": "^19.2.4"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "bunx lint-staged"
   },
   "engines": {
     "node": ">=18"
